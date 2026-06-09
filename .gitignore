@@ -1,0 +1,24 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-workspace
+
+# Build & Temp
+*.tmp
+*.bak
+*.backup
+__pycache__/
+*.pyc
+*.pyo
+
+# MobiFlight specific
+*.log
+.MobiFlight/

@@ -1,0 +1,2249 @@
+{
+  "Name": "ASOBO_737MAX8_PFP7_CDU_Captain",
+  "ConfigFiles": [
+    {
+      "Label": "ASOBO_737MAX8_PFP7_CDU_Captain_version_2",
+      "FileName": "./ASOBO_737MAX8_PFP7_CDU_Captain.mcc",
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "2cf719c5-22bd-45a8-8195-5cc6819ff947",
+              "Value": "(L:FMC_EXEC_ACTIVE)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "Name": "EXEC",
+            "Pin": "EXEC",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "EXEC",
+          "GUID": "20000001-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "CDU EXEC Light",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          },
+          "RawValue": "0",
+          "Value": "0"
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "0",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "Name": "FAIL",
+            "Pin": "FAIL",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "FAIL",
+          "GUID": "20000002-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "CDU FAIL Light",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          },
+          "RawValue": "0",
+          "Value": "0"
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "0",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "Name": "MSG",
+            "Pin": "MSG",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "MSG",
+          "GUID": "20000003-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "CDU MSG Light",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          },
+          "RawValue": "0",
+          "Value": "0"
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "0",
+              "Value": "0",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "Name": "OFST",
+            "Pin": "OFST",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "OFST",
+          "GUID": "20000004-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "CDU OFST Light",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          },
+          "RawValue": "0",
+          "Value": "0"
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "-",
+              "Value": "",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "Name": "DSPY",
+            "Pin": "DSPY",
+            "Brightness": 255,
+            "PwmMode": false,
+            "Type": "Output"
+          },
+          "DeviceType": "Output",
+          "DeviceName": "DSPY",
+          "GUID": "fd33481f-4400-45bb-a5c8-5c2bb6be8020",
+          "Active": true,
+          "Name": "CDU DSPY Light",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          },
+          "RawValue": "0",
+          "Value": "0"
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_L1_1_SET)",
+              "PresetId": "b89f9b37-0e71-490d-99a7-1e0fb92798dc"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 1"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 1",
+          "GUID": "40000001-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 1 Left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_L2_1_SET)",
+              "PresetId": "41d1731d-584d-4819-860e-a9a05b164523"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 2"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 2",
+          "GUID": "40000002-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 2 Left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_L3_1_SET)",
+              "PresetId": "4d4c21ae-7d5a-4bf9-98bc-1b3f6bc2f5bc"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 3"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 3",
+          "GUID": "40000003-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 3 Left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_L4_1_SET)",
+              "PresetId": "5a2a48ea-902a-41a4-b9d4-b916b82886e0"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 4"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 4",
+          "GUID": "40000004-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 4 Left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_L5_1_SET)",
+              "PresetId": "a4512b38-279c-4585-b163-2db6e712c48e"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 5"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 5",
+          "GUID": "40000005-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 5 Left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R6_1_SET)",
+              "PresetId": "f988d132-479a-452b-807c-c8366b1f35c3"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 6"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 6",
+          "GUID": "40000006-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 6 Left",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R1_1_SET)",
+              "PresetId": "1ba58769-d836-4bb7-891c-e052f1b4c284"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 7"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 7",
+          "GUID": "40000007-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 1 Right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R2_1_SET)",
+              "PresetId": "9a441d24-3759-41f0-97cd-628d463c03f6"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 8"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 8",
+          "GUID": "40000008-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 2 Right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R3_1_SET)",
+              "PresetId": "dd4116e2-fd0a-4069-963e-6e4b7f2b3133"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 9"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 9",
+          "GUID": "40000009-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 3 Right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R4_1_SET)",
+              "PresetId": "468ca778-4d78-477d-b260-a4520dde154a"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 10"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 10",
+          "GUID": "40000010-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 4 Right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R5_1_SET)",
+              "PresetId": "c9d85b0e-b582-4d09-a4ed-7802e79ad9f4"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 11"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 11",
+          "GUID": "40000011-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 5 Right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R6_1_SET)",
+              "PresetId": "f988d132-479a-452b-807c-c8366b1f35c3"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 12"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 12",
+          "GUID": "40000012-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LSK 6 Right",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_INIT_1_SET)",
+              "PresetId": "b652fc3a-0584-429b-8860-8c2ac4ce6a15"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 13"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 13",
+          "GUID": "40000013-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "INIT/REF Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_RTE_1_SET)",
+              "PresetId": "123a683f-ba96-4ad2-bad5-1cbe67a9534c"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 14"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 14",
+          "GUID": "40000014-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "RTE Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_DEPARR_1_SET)",
+              "PresetId": "62015ebc-37dc-4231-a6ac-c84d31741691"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 15"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 15",
+          "GUID": "40000015-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "DEP/ARR Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_ATC_1_SET)",
+              "PresetId": "e52fd79e-234c-4660-bd67-c86a7fb8da14"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 16"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 16",
+          "GUID": "40000016-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "ALTN Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_VNAV_1_SET)",
+              "PresetId": "9b7c8e96-02b5-4349-bd77-42c01de40505"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 17"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 17",
+          "GUID": "40000017-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "VNAV Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>B:FMC_BRT_1_SET)",
+              "PresetId": "d3d2874c-ed11-41ed-af05-b21beaab7ace"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 18"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 18",
+          "GUID": "40000018-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "BRT- Button (Brightness Down)",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "2 (>B:FMC_BRT_1_SET)",
+              "PresetId": "47f84127-102c-4340-a028-b2092db33578"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 19"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 19",
+          "GUID": "40000019-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "BRT+ Button (Brightness Up)",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_FIX_1_SET)",
+              "PresetId": "1cdf8ecf-f792-46e5-8d31-242412ce107e"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 20"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 20",
+          "GUID": "40000020-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "FIX Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_LEGS_1_SET)",
+              "PresetId": "04145804-6783-4966-b97a-09e030703d1d"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 21"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 21",
+          "GUID": "40000021-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "LEGS Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_HOLD_1_SET)",
+              "PresetId": "4c086af2-3d3f-4e75-9407-d11bc15f2ddf"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 22"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 22",
+          "GUID": "40000022-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "HOLD Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_FMCCOM_1_SET)",
+              "PresetId": "5b22edf3-68c1-4712-99f9-16a052c4ec46"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 23"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 23",
+          "GUID": "40000023-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "FMC/COMM Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_PROG_1_SET)",
+              "PresetId": "a8037447-3963-4bd1-ac3b-b5eb4cb3de15"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 24"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 24",
+          "GUID": "40000024-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "PROG Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_EXEC_1_SET)",
+              "PresetId": "df2b3dd5-045a-47bb-929c-5882573c2388"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 25"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 25",
+          "GUID": "40000025-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "EXEC Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_MENU_1_SET)",
+              "PresetId": "e147e133-b93f-416e-acbd-d0ca73ab52cd"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 26"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 26",
+          "GUID": "40000026-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "MENU Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_N1LIMIT_1_SET)",
+              "PresetId": "2eb505f6-3fa6-4427-a253-e206d9ec2b3a"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 27"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 27",
+          "GUID": "40000027-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "NAV/RAD Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_PREVPAGE_1_SET)",
+              "PresetId": "6424d766-864d-47f6-a573-2fba31447ba0"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 28"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 28",
+          "GUID": "40000028-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "PREV PAGE Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_NEXTPAGE_1_SET)",
+              "PresetId": "0511b9db-5b85-47ee-8864-3b5fb1e42d4a"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 29"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 29",
+          "GUID": "40000029-0000-0000-0000-000000000001",
+          "Active": true,
+          "Name": "NEXT PAGE Button",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_A_1_SET)",
+              "PresetId": "da05af44-0f35-4250-8149-d1e9a87575b9"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 42"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 42",
+          "GUID": "f84463ed-7105-4301-9138-5270e3a518d5",
+          "Active": true,
+          "Name": "A",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_B_1_SET)",
+              "PresetId": "a2cbf795-6f8d-44ba-978a-0f58c8c5153d"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 43"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 43",
+          "GUID": "28982342-2c5b-4166-a63c-53ed67ea664b",
+          "Active": true,
+          "Name": "B",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_C_1_SET)",
+              "PresetId": "1e52b527-f901-40f0-9b7b-7d46b3cafde5"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 44"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 44",
+          "GUID": "5777aa73-f355-4394-944a-98b047f26c81",
+          "Active": true,
+          "Name": "C",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_D_1_SET)",
+              "PresetId": "cbd1673c-bc31-4813-99f7-0736ec86a1b1"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 45"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 45",
+          "GUID": "3fc01654-d033-4b8a-9572-2223280328ef",
+          "Active": true,
+          "Name": "D",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_E_1_SET)",
+              "PresetId": "a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 46"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 46",
+          "GUID": "4a5b6c7d-8e9f-4a1b-c2d3-e4f5a6b7c8d9",
+          "Active": true,
+          "Name": "E",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_F_1_SET)",
+              "PresetId": "b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 47"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 47",
+          "GUID": "5b6c7d8e-9f0a-41b2-c3d4-e5f6a7b8c9da",
+          "Active": true,
+          "Name": "F",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_G_1_SET)",
+              "PresetId": "c3d4e5f6-a7b8-49ca-d1e2-f3a4b5c6d7e8"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 48"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 48",
+          "GUID": "6c7d8e9f-0a1b-42c3-d4e5-f6a7b8c9daeb",
+          "Active": true,
+          "Name": "G",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_H_1_SET)",
+              "PresetId": "d4e5f6a7-b8c9-4adb-e2f3-a4b5c6d7e8f9"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 49"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 49",
+          "GUID": "7d8e9f0a-1b2c-43d4-e5f6-a7b8c9daebfc",
+          "Active": true,
+          "Name": "H",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_I_1_SET)",
+              "PresetId": "e5f6a7b8-c9da-4bec-f3a4-b5c6d7e8f9a0"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 50"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 50",
+          "GUID": "8e9f0a1b-2c3d-44e5-f6a7-b8c9daebfca1",
+          "Active": true,
+          "Name": "I",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_J_1_SET)",
+              "PresetId": "f6a7b8c9-daeb-4cfd-a4b5-c6d7e8f9a0b1"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 51"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 51",
+          "GUID": "9f0a1b2c-3d4e-45f6-a7b8-c9daebfca1b2",
+          "Active": true,
+          "Name": "J",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_K_1_SET)",
+              "PresetId": "a7b8c9da-ebfc-4d0e-b5c6-d7e8f9a0b1c2"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 52"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 52",
+          "GUID": "a0a1b2c3-d4e5-46f6-a7b8-c9daebfca1b2",
+          "Active": true,
+          "Name": "K",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_L_1_SET)",
+              "PresetId": "b8c9daeb-fcda-4e1f-c6d7-e8f9a0b1c2d3"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 53"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 53",
+          "GUID": "b1b2c3d4-e5f6-47a7-b8c9-daebfca1b2c3",
+          "Active": true,
+          "Name": "L",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_M_1_SET)",
+              "PresetId": "c9daebfc-a0b1-4f20-d7e8-f9a0b1c2d3e4"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 54"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 54",
+          "GUID": "c2c3d4e5-f6a7-48b8-c9da-ebfca1b2c3d4",
+          "Active": true,
+          "Name": "M",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_N_1_SET)",
+              "PresetId": "daebfca0-b1c2-4021-e8f9-a0b1c2d3e4f5"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 55"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 55",
+          "GUID": "d3d4e5f6-a7b8-49c9-daeb-fca1b2c3d4e5",
+          "Active": true,
+          "Name": "N",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_O_1_SET)",
+              "PresetId": "ebfca0b1-c2d3-4122-f9a0-b1c2d3e4f5a6"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 56"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 56",
+          "GUID": "e4e5f6a7-b8c9-4ada-ebfc-a1b2c3d4e5f6",
+          "Active": true,
+          "Name": "O",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_P_1_SET)",
+              "PresetId": "fca0b1c2-d3e4-4223-a0b1-c2d3e4f5a6b7"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 57"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 57",
+          "GUID": "f5f6a7b8-c9da-4beb-fca1-b2c3d4e5f6a7",
+          "Active": true,
+          "Name": "P",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_Q_1_SET)",
+              "PresetId": "a0b1c2d3-e4f5-4324-b1c2-d3e4f5a6b7c8"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 58"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 58",
+          "GUID": "a6a7b8c9-daeb-4cfc-a1b2-c3d4e5f6a7b8",
+          "Active": true,
+          "Name": "Q",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_R_1_SET)",
+              "PresetId": "b1c2d3e4-f5a6-4425-c2d3-e4f5a6b7c8d9"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 59"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 59",
+          "GUID": "b7b8c9da-ebfc-4dfd-b2c3-d4e5f6a7b8c9",
+          "Active": true,
+          "Name": "R",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_S_1_SET)",
+              "PresetId": "c2d3e4f5-a6b7-4526-d3e4-f5a6b7c8d9ea"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 60"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 60",
+          "GUID": "c8c9daeb-fcad-4eae-c3d4-e5f6a7b8c9da",
+          "Active": true,
+          "Name": "S",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_T_1_SET)",
+              "PresetId": "d3e4f5a6-b7c8-4627-e4f5-a6b7c8d9eafb"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 61"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 61",
+          "GUID": "d9daebfc-adbf-4faf-d4e5-f6a7b8c9daeb",
+          "Active": true,
+          "Name": "T",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_U_1_SET)",
+              "PresetId": "e4f5a6b7-c8d9-4728-f5a6-b7c8d9eafbac"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 62"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 62",
+          "GUID": "eaebfcad-beac-4fb0-e5f6-a7b8c9daebfc",
+          "Active": true,
+          "Name": "U",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_V_1_SET)",
+              "PresetId": "f5a6b7c8-d9ea-4829-a6b7-c8d9eafbacbd"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 63"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 63",
+          "GUID": "fbfcadbe-acbd-40b1-f6a7-b8c9daebfcad",
+          "Active": true,
+          "Name": "V",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_W_1_SET)",
+              "PresetId": "a6b7c8d9-eafb-492a-b7c8-d9eafbacbdce"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 64"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 64",
+          "GUID": "acacbdce-bfda-41b2-a7b8-c9daebfcadbe",
+          "Active": true,
+          "Name": "W",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_X_1_SET)",
+              "PresetId": "b7c8d9ea-fbac-4a2b-c8d9-eafbacbdcecf"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 65"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 65",
+          "GUID": "bdbecfda-cada-42b3-b8c9-daebfcadbedf",
+          "Active": true,
+          "Name": "X",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_Y_1_SET)",
+              "PresetId": "c8d9eafb-acbd-4b2c-d9ea-fbacbdcecfd0"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 66"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 66",
+          "GUID": "cedfea01-dbeb-43b4-c9da-ebfcadbecea0",
+          "Active": true,
+          "Name": "Y",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_Z_1_SET)",
+              "PresetId": "d9eafbac-bdce-4c2d-eafb-acbdcecfd0e1"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 67"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 67",
+          "GUID": "dfeafb01-cace-44b5-dafb-acbdcefd0e1a",
+          "Active": true,
+          "Name": "Z",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_0_1_SET)",
+              "PresetId": "93628f07-0be5-4b80-a2f6-3f578d9606c7"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 40"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 40",
+          "GUID": "f0f1a2b3-c4d5-46e6-f7a8-b9cadbecf1b2",
+          "Active": true,
+          "Name": "0",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_1_1_SET)",
+              "PresetId": "7e2996c4-7ee8-4c55-9787-810a2774b464"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 30"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 30",
+          "GUID": "f1f2b3c4-d5e6-47f7-f8a9-bacdbecf1b2c",
+          "Active": true,
+          "Name": "1",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_2_1_SET)",
+              "PresetId": "e5a4d15d-cb9e-4e7e-9194-2395031c5963"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 31"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 31",
+          "GUID": "f2f3c4d5-e6f7-48f8-a9ba-cabdecf1b2cd",
+          "Active": true,
+          "Name": "2",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_3_1_SET)",
+              "PresetId": "b48c395c-bbd0-49ef-937c-c03ec2ee690f"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 32"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 32",
+          "GUID": "f3f4d5e6-f7a8-49f9-b9cb-bacbdecf1b2d",
+          "Active": true,
+          "Name": "3",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_4_1_SET)",
+              "PresetId": "fa2f2a80-efc0-4d57-9caf-b32380df216e"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 33"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 33",
+          "GUID": "f4f5e6f7-a8b9-4afa-cadb-acbdecf1b2de",
+          "Active": true,
+          "Name": "4",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_5_1_SET)",
+              "PresetId": "0916ab1c-9e83-43bc-b9eb-64c597c9979c"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 34"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 34",
+          "GUID": "f5f6f7a8-b9ca-4bfb-dbec-abdecf1b2def",
+          "Active": true,
+          "Name": "5",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_6_1_SET)",
+              "PresetId": "46c8be09-57c2-4319-9537-706862b2b916"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 35"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 35",
+          "GUID": "f6f7f8a9-b9ca-4c0b-ecf1-b2c3d4e5f6a9",
+          "Active": true,
+          "Name": "6",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_7_1_SET)",
+              "PresetId": "6d6728e4-9631-46fe-acb2-d203590ca8eb"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 36"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 36",
+          "GUID": "f7f8f9aa-b9ca-4c1b-f1b2-c3d4e5f6a7ba",
+          "Active": true,
+          "Name": "7",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_8_1_SET)",
+              "PresetId": "0b735628-d1e9-4884-82d3-76e8f1e888c5"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 37"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 37",
+          "GUID": "f8f9faa0-b9ca-4c2b-b2c3-d4e5f6a7b8cb",
+          "Active": true,
+          "Name": "8",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_9_1_SET)",
+              "PresetId": "86a018ef-df1e-42bf-9114-4d0348e60a23"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 38"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 38",
+          "GUID": "f9fafbac-b9ca-4c3b-c3d4-e5f6a7b8c9dc",
+          "Active": true,
+          "Name": "9",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_SP_1_SET)",
+              "PresetId": "61ebb049-c551-4976-b591-47bacaa2d492"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 68"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 68",
+          "GUID": "fafbfcab-b9ca-4c4b-d4e5-f6a7b8c9daded",
+          "Active": true,
+          "Name": "SPACE",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_PLUSMINUS_1_SET)",
+              "PresetId": "d300cab5-f42b-4bd2-a863-006ff6a3658d"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 41"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 41",
+          "GUID": "fbfcfdac-b9ca-4c5b-e5f6-a7b8c9daebfee",
+          "Active": true,
+          "Name": "+/-",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_DOT_1_SET)",
+              "PresetId": "a0b53eff-340d-461d-bd92-7d9f28ba5574"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 39"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 39",
+          "GUID": "e8c8d814-910a-413f-b279-8e4e19b3fef3",
+          "Active": true,
+          "Name": ".",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_DEL_1_SET)",
+              "PresetId": "a8a89e8e-1406-4b16-b748-22b4d6ca6933"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 69"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 69",
+          "GUID": "de101839-96b7-4384-937a-5c7f5aadbab4",
+          "Active": true,
+          "Name": "DEL",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_DIV_1_SET)",
+              "PresetId": "086a77e3-01d1-41d4-91f1-0cfc1628922a"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 70"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 70",
+          "GUID": "4618ca3f-365c-4960-a6d9-b5e54619a994",
+          "Active": true,
+          "Name": "/",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>B:FMC_EV_CLR_1_SET)",
+              "PresetId": "1230c52b-92de-4eb9-9b7e-1c7d2bc6d44c"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Type": "Button",
+            "Name": "Button 71"
+          },
+          "DeviceType": "Button",
+          "DeviceName": "Button 71",
+          "GUID": "bea0d055-17f2-4f2b-a471-43de20408562",
+          "Active": true,
+          "Name": "CLR",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "WINCTRL 7 PFP CAPTAIN",
+            "Serial": "YOUR-HARDWARE-SERIAL-HERE"
+          }
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.9"
+}
