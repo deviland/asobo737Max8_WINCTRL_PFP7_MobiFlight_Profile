@@ -35,7 +35,26 @@ If you find this profile useful, **please support and star** the [original msfs-
 
 ## Installation
 
-### Step 0: Pre-Flight Checks
+### Automated Setup (Recommended)
+
+Use the included PowerShell script to automatically configure the profile with your serial number:
+
+```powershell
+# Run from the project directory
+.\setup-profile.ps1 -SerialNumber "YOUR-HARDWARE-SERIAL-HERE"
+```
+
+The script will:
+1. Copy the profile files to `profiles_configured/` directory
+2. Update all 76 configuration locations with your serial number
+3. Display success/failure and next steps
+
+**Optional:** Specify a custom output directory:
+```powershell
+.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyProfiles"
+```
+
+### Manual Setup
 
 Before starting, ensure:
 - ✅ **SimAppPro is completely closed** - Check Task Manager (Ctrl+Shift+Esc) and kill any running SimAppPro processes
@@ -111,6 +130,8 @@ docs/
 ## Documentation
 
 For detailed configuration and customization options, see [CONFIGURATION.md](docs/CONFIGURATION.md)
+
+For detailed setup script usage and troubleshooting, see [SETUP-SCRIPT.md](docs/SETUP-SCRIPT.md)
 
 ## Reporting Issues
 

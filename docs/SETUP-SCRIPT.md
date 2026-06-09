@@ -1,0 +1,181 @@
+# Setup Script Documentation
+
+## Overview
+
+The `setup-profile.ps1` PowerShell script automates the configuration of the ASOBO 737 MAX 8 MobiFlight profile for your specific WinWing hardware.
+
+## What It Does
+
+1. **Validates** your hardware serial number
+2. **Copies** profile files to an output directory
+3. **Updates** 76 configuration locations with your serial number
+4. **Verifies** all updates were successful
+5. **Reports** results and next steps
+
+## Installation
+
+### System Requirements
+
+- **Windows 10/11** with PowerShell 5.1 or later
+- **MobiFlight** installed
+- Your **WinWing hardware serial number**
+
+### Finding Your Serial Number
+
+Your WinWing hardware serial number can be found:
+
+1. **In MobiFlight Settings:**
+   - Open MobiFlight
+   - Go to Settings → General
+   - Look for your device in the Joystick devices list
+
+2. **In Windows Device Manager:**
+   - Press `Windows key + X` → Device Manager
+   - Expand "Ports (COM & LPT)" 
+   - Find your WinWing device
+   - Right-click → Properties → Details tab
+   - Select "Hardware IDs" or similar entry
+   - Example format: `5E5604127D0606532A610123`
+
+## Usage
+
+### Basic Usage
+
+```powershell
+cd 'C:\path\to\project'
+.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
+```
+
+### Advanced Options
+
+**Specify custom output directory:**
+```powershell
+.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyMobiFlight"
+```
+
+**View help:**
+```powershell
+.\setup-profile.ps1 -?
+```
+
+## Output
+
+The script creates a new directory (default: `profiles_configured/`) containing:
+
+- `ASOBO_737MAX8_PFP7_CDU_Captain.mfproj` - Configured MobiFlight project file
+- `ASOBO_737MAX8_PFP7_CDU_Captain.mcc` - Configuration file
+
+These files are ready to use in MobiFlight with your hardware serial number already configured.
+
+## Output Example
+
+```
+ℹ ASOBO 737 MAX 8 Profile Setup
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ℹ Serial Number: 5E5604127D0606532A610123
+✓ Source profile files found
+✓ Created output directory: ./profiles_configured
+✓ Copied profile file to .\profiles_configured\ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+✓ Copied config file to .\profiles_configured\ASOBO_737MAX8_PFP7_CDU_Captain.mcc
+ℹ Updating serial number in configuration...
+✓ Updated 76 serial number(s) in profile file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Profile setup completed successfully!
+
+ℹ Summary:
+  • Output Directory: C:\path\to\project\profiles_configured
+  • Profile File: .\profiles_configured\ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+  • Config File: .\profiles_configured\ASOBO_737MAX8_PFP7_CDU_Captain.mcc
+  • Serial Number Updated: 76 locations
+
+ℹ Next Steps:
+  1. Open MobiFlight
+  2. Click File > Open
+  3. Select: .\profiles_configured\ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+  4. Confirm your WinWing hardware is detected
+  5. Test your buttons and lights!
+```
+
+## How It Works
+
+### File Processing
+
+The script uses PowerShell's built-in `Get-Content` and `Set-Content` cmdlets to:
+
+1. Read the entire `.mfproj` JSON file into memory
+2. Search for all instances of the placeholder string `YOUR-HARDWARE-SERIAL-HERE`
+3. Replace each occurrence with your actual serial number
+4. Write the updated content back to disk
+
+### Validation
+
+The script validates:
+- Serial number is not empty
+- Source profile files exist
+- Output directory can be created
+- Replacement was successful (counts matches before/after)
+
+## Troubleshooting
+
+### "Profile file not found"
+- Ensure you're running the script from the project root directory
+- Check that the `profiles/` folder exists with the `.mfproj` file
+
+### "No placeholder found"
+- The profile may already be configured with a different serial number
+- Use a different output directory with `-OutputDir` parameter
+- Or manually reset the profile file from git: `git checkout profiles/ASOBO_737MAX8_PFP7_CDU_Captain.mfproj`
+
+### Execution Policy Error
+If you get an error about PowerShell execution policy:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Then run the script again.
+
+### Script Won't Run
+Ensure you're using the correct command. On Windows, use:
+```powershell
+.\setup-profile.ps1 -SerialNumber "YOUR-SERIAL"
+```
+
+Not: `./setup-profile.ps1` (Unix-style)
+
+## Automation Examples
+
+### Batch Processing Multiple Serials
+
+```powershell
+$serials = @("SERIAL1", "SERIAL2", "SERIAL3")
+foreach ($serial in $serials) {
+    .\setup-profile.ps1 -SerialNumber $serial -OutputDir "./profiles_$serial"
+}
+```
+
+### Create Profiles for Team Members
+
+```powershell
+$members = @{
+    "Alice" = "5E5604127D0606532A610123"
+    "Bob"   = "1A2B3C4D5E6F7G8H9I0J1K2L"
+}
+
+foreach ($name in $members.Keys) {
+    .\setup-profile.ps1 -SerialNumber $members[$name] -OutputDir "./profiles_$name"
+}
+```
+
+## Technical Details
+
+- **Language:** PowerShell 5.1+
+- **File Format:** JSON (.mfproj)
+- **Replacements:** Uses regex-based matching and replacement
+- **Safety:** Script creates copies; original files are never modified
+- **Performance:** Typically completes in < 1 second
+
+## License
+
+This script is part of the ASOBO 737 MAX 8 MobiFlight Profile project and follows the same license terms.
