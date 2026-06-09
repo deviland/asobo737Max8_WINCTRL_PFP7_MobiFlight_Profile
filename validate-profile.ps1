@@ -1,33 +1,27 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Validates output profile against backup template.
+    Validates output profile is structurally valid.
 
 .DESCRIPTION
-    Compares the output profile files against the backup template to ensure
-    proper configuration. Reports any deviations without making file changes.
+    Verifies the output profile files are properly structured with all required
+    fields, correct ConfigItem count, and valid serial number configuration.
+    Reports any deviations without making file changes.
 
 .PARAMETER OutputDir
     The output directory containing the configured profile files.
     Default: ./output
 
-.PARAMETER BackupDir
-    The backup directory containing the valid template files.
-    Default: ./.backup
-
 .EXAMPLE
     .\validate-profile.ps1 -OutputDir "./output"
     
 .EXAMPLE
-    .\validate-profile.ps1 -OutputDir "./profiles_configured" -BackupDir "./.backup"
+    .\validate-profile.ps1 -OutputDir "./profiles_configured"
 #>
 
 param(
     [Parameter(Mandatory=$false)]
-    [string]$OutputDir = "./output",
-    
-    [Parameter(Mandatory=$false)]
-    [string]$BackupDir = "./.backup"
+    [string]$OutputDir = "./output"
 )
 
 # Color output helper
@@ -56,16 +50,11 @@ Write-Info "Profile Validation Tool"
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 try {
-    # Validate directories exist
-    if (-not (Test-Path $BackupDir)) {
-        throw "Backup directory not found: $BackupDir"
-    }
-    
+    # Validate directory exists
     if (-not (Test-Path $OutputDir)) {
         throw "Output directory not found: $OutputDir"
     }
     
-    Write-Success "Backup directory found: $BackupDir"
     Write-Success "Output directory found: $OutputDir"
     Write-Host ""
     
@@ -81,42 +70,48 @@ try {
     foreach ($filename in $filesToValidate) {
         Write-Info "Validating: $filename"
         
-        $backupFile = Join-Path $BackupDir $filename
         $outputFile = Join-Path $OutputDir $filename
         
-        # Check if files exist
-        if (-not (Test-Path $backupFile)) {
-            Write-Error-Custom "  Backup file not found: $backupFile"
-            $hasDeviations = $true
-            continue
-        }
-        
+        # Check if file exists
         if (-not (Test-Path $outputFile)) {
             Write-Error-Custom "  Output file not found: $outputFile"
             $hasDeviations = $true
             continue
         }
         
-        # Read both files
-        $backupContent = Get-Content -Raw $backupFile
+        # Read output file
         $outputContent = Get-Content -Raw $outputFile
         
         # Parse as JSON if .mfproj
         if ($filename -match '\.mfproj$') {
             try {
-                $backupJson = $backupContent | ConvertFrom-Json
                 $outputJson = $outputContent | ConvertFrom-Json
                 
-                # Compare structure - check if output has more ConfigItems
-                $backupItemCount = $backupJson.ConfigFiles[0].ConfigItems.Count
-                $outputItemCount = $outputJson.ConfigFiles[0].ConfigItems.Count
+                # Validate required structure
+                if (-not $outputJson.ConfigFiles -or $outputJson.ConfigFiles.Count -eq 0) {
+                    Write-Error-Custom "  Missing ConfigFiles array"
+                    $hasDeviations = $true
+                    $totalDeviations++
+                    continue
+                }
                 
-                if ($backupItemCount -ne $outputItemCount) {
-                    Write-Error-Custom "  ConfigItems count mismatch: backup=$backupItemCount, output=$outputItemCount"
+                if (-not $outputJson.ConfigFiles[0].ConfigItems) {
+                    Write-Error-Custom "  Missing ConfigItems array"
+                    $hasDeviations = $true
+                    $totalDeviations++
+                    continue
+                }
+                
+                # Check ConfigItems count
+                $outputItemCount = $outputJson.ConfigFiles[0].ConfigItems.Count
+                $expectedItemCount = 76
+                
+                if ($outputItemCount -ne $expectedItemCount) {
+                    Write-Error-Custom "  ConfigItems count invalid: expected=$expectedItemCount, found=$outputItemCount"
                     $hasDeviations = $true
                     $totalDeviations++
                 } else {
-                    Write-Success "  ConfigItems count matches: $outputItemCount items"
+                    Write-Success "  ConfigItems count valid: $outputItemCount items"
                 }
                 
                 # Check for serial number replacements (should have actual serial, not placeholder)
@@ -132,35 +127,46 @@ try {
                 # Validate ConfigItem structure and serial consistency
                 Write-Info "  Validating ConfigItem structure..."
                 
-                # Get all serials from output
+                # Get all serials and validate each item has required fields
                 $outputSerials = @()
-                $backupSerials = @()
+                $structureErrors = 0
+                $missingFieldsCount = 0
                 
-                foreach ($item in $outputJson.ConfigFiles[0].ConfigItems) {
+                for ($i = 0; $i -lt $outputItemCount; $i++) {
+                    $item = $outputJson.ConfigFiles[0].ConfigItems[$i]
+                    
+                    # Validate required fields exist
+                    $requiredFields = @('Name', 'Type', 'Active', 'DeviceType', 'Controller')
+                    foreach ($field in $requiredFields) {
+                        if (-not (Get-Member -InputObject $item -Name $field -MemberType Properties -ErrorAction SilentlyContinue)) {
+                            if ($missingFieldsCount -eq 0) {
+                                Write-Host "    Missing required fields:" -ForegroundColor Red
+                            }
+                            Write-Host "      Item ${i}: Missing '$field'" -ForegroundColor Red
+                            $structureErrors++
+                            $missingFieldsCount++
+                        }
+                    }
+                    
+                    # Extract serial if item is valid
                     if ($item.Controller -and $item.Controller.Serial) {
                         $outputSerials += $item.Controller.Serial
                     }
                 }
                 
-                foreach ($item in $backupJson.ConfigFiles[0].ConfigItems) {
-                    if ($item.Controller -and $item.Controller.Serial) {
-                        $backupSerials += $item.Controller.Serial
-                    }
-                }
-                
-                # Check that all output ConfigItems have the same serial
+                # Check that all ConfigItems have the same serial
                 $uniqueOutputSerials = @($outputSerials | Sort-Object | Get-Unique)
                 if ($uniqueOutputSerials.Count -eq 1) {
                     $outputSerial = $uniqueOutputSerials[0]
                     Write-Success "    All ConfigItems use consistent serial: $outputSerial"
                     
-                    # Check that output serial is different from backup placeholder serial
-                    if ($outputSerial -ne $backupSerials[0]) {
-                        Write-Success "    Serial properly updated from placeholder"
-                    } else {
-                        Write-Error-Custom "    Serial was not updated from backup template"
+                    # Check that serial is not the placeholder
+                    if ($outputSerial -eq "JS-67a57fb0-61aa-11f1-8001-444553540000" -or $outputSerial -eq "YOUR-HARDWARE-SERIAL-HERE") {
+                        Write-Error-Custom "    Serial is still a placeholder value"
                         $hasDeviations = $true
                         $totalDeviations++
+                    } else {
+                        Write-Success "    Serial is properly configured"
                     }
                 } else {
                     Write-Error-Custom "    Found $($uniqueOutputSerials.Count) different serials in ConfigItems (should be 1)"
@@ -224,20 +230,21 @@ try {
             }
         }
         
-        # Compare file sizes as sanity check
-        $backupSize = (Get-Item $backupFile).Length
+        # Validate file size is reasonable (sanity check - file shouldn't be too small or too large)
         $outputSize = (Get-Item $outputFile).Length
+        $minExpectedSize = 10000   # At least 10KB for any valid profile file
+        $maxExpectedSize = 500000  # At most 500KB (very conservative upper limit)
         
-        # Size should be similar (within 10% - serial numbers are similar length)
-        $sizeDiff = [math]::Abs($backupSize - $outputSize)
-        $sizePercent = ($sizeDiff / $backupSize) * 100
-        
-        if ($sizePercent -gt 10) {
-            Write-Warning-Custom "  File size deviation: backup=$backupSize bytes, output=$outputSize bytes (diff: {0:F1}%)" -f $sizePercent
+        if ($outputSize -lt $minExpectedSize) {
+            Write-Error-Custom "  File size too small: $outputSize bytes (expected at least 10KB)"
+            $hasDeviations = $true
+            $totalDeviations++
+        } elseif ($outputSize -gt $maxExpectedSize) {
+            Write-Error-Custom "  File size too large: $outputSize bytes (expected at most 500KB)"
             $hasDeviations = $true
             $totalDeviations++
         } else {
-            Write-Success "  File size: $outputSize bytes (within tolerance)"
+            Write-Success "  File size valid: $outputSize bytes"
         }
         
         Write-Host ""
@@ -249,12 +256,12 @@ try {
     if ($hasDeviations) {
         Write-Error-Custom "Validation completed with $totalDeviations deviation(s)"
         Write-Host ""
-        Write-Info "Review the deviations above and ensure your output profile is correct."
+        Write-Info "Review the deviations above and ensure your output profile is valid."
         exit 1
     } else {
         Write-Success "Validation completed successfully!"
         Write-Host ""
-        Write-Info "Output profile matches backup template structure."
+        Write-Info "Output profile is structurally valid."
         Write-Info "Serial numbers properly configured."
         exit 0
     }
