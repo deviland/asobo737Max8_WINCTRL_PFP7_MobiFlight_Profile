@@ -59,14 +59,25 @@ The script will:
 If auto-detection doesn't find your device, provide the serial directly:
 
 ```powershell
-.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
+.\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
 ```
 
 ### Advanced Options
 
+**Dry-run mode (preview without making changes):**
+```powershell
+.\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -Dry
+```
+
+Use `-Dry` to preview exactly what the script will do without modifying any files. This is useful for:
+- Verifying the script finds your hardware correctly
+- Checking which directory and file names will be used
+- Confirming the number of serial replacements
+- Planning your setup without committing changes
+
 **Specify custom output directory:**
 ```powershell
-.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyMobiFlight"
+.\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyMobiFlight"
 ```
 
 **Auto-detect with custom output:**
@@ -117,6 +128,52 @@ These files are ready to use in MobiFlight with your hardware serial number alre
   4. Confirm your WinWing hardware is detected
   5. Test your buttons and lights!
 ```
+
+## Dry-Run Mode (Preview)
+
+Use the `-Dry` parameter to preview exactly what the script will do without making any changes:
+
+```powershell
+.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -Dry
+```
+
+### Dry-Run Output Example
+
+```
+ℹ ASOBO 737 MAX 8 Profile Setup
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[DRY RUN MODE]
+ℹ No files will be modified. This is a preview only.
+
+✓ Using Serial Number: 5E5604127D0606532A610123
+✓ Source profile files found
+ℹ [DRY RUN] Would create output directory: ./output
+ℹ [DRY RUN] Would copy C:\path\to\profiles\ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+ℹ [DRY RUN]   -> .\output\ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+ℹ [DRY RUN] Would copy C:\path\to\profiles\ASOBO_737MAX8_PFP7_CDU_Captain.mcc
+ℹ [DRY RUN]   -> .\output\ASOBO_737MAX8_PFP7_CDU_Captain.mcc
+ℹ Analyzing configuration...
+ℹ [DRY RUN] Would replace 76 placeholder(s) with: 5E5604127D0606532A610123
+ℹ [DRY RUN] in file: ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Dry-Run Preview Completed
+
+ℹ Summary:
+  • Output Directory: ./output
+  • Profile File: .\output\ASOBO_737MAX8_PFP7_CDU_Captain.mfproj
+  • Config File: .\output\ASOBO_737MAX8_PFP7_CDU_Captain.mcc
+  • Serial Number Updates: 76 locations
+
+To apply these changes, run without the -Dry parameter:
+  .\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "./output"
+```
+
+**Dry-run mode is useful for:**
+- Verifying hardware auto-detection worked
+- Checking output file paths before running
+- Confirming the correct number of replacements (should be 76 in .mfproj)
+- Planning your setup in multiple steps
 
 ## How It Works
 

@@ -53,7 +53,7 @@ The script will:
 
 **Already know your serial?** Specify it directly:
 ```powershell
-.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
+.\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
 ```
 
 **Optional:** Custom output directory:

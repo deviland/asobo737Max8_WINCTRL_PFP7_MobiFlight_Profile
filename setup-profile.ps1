@@ -23,15 +23,23 @@
     Optional. Force auto-detection even if serial number is provided.
     Default: $false
 
+.PARAMETER Dry
+    Optional. Dry-run mode: prints what would be done without making changes.
+    Default: $false
+
 .EXAMPLE
     .\setup-profile.ps1
     # Auto-detects your device and prompts for selection
     
 .EXAMPLE
-    .\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
+    .\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
     
 .EXAMPLE
-    .\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyProfiles"
+    .\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyProfiles"
+    
+.EXAMPLE
+    .\.\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -Dry
+    # Preview changes without modifying files
 #>
 
 param(
@@ -43,7 +51,10 @@ param(
     [string]$OutputDir = "./output",
     
     [Parameter(Mandatory=$false)]
-    [switch]$AutoDetect = $false
+    [switch]$AutoDetect = $false,
+    
+    [Parameter(Mandatory=$false)]
+    [switch]$Dry = $false
 )
 
 # Color output helper
@@ -67,18 +78,38 @@ function Find-WinWingDevices {
     Write-Info "Searching for WinWing devices..."
     $devices = @()
     
+    # Known WinWing VID/PIDs
+    $winwingVIDs = @("26CE", "10F5", "0FD9")  # Common WinWing vendor IDs
+    
     # Search in Device Manager via WMI
     try {
-        $usbDevices = Get-WmiObject Win32_PnPEntity | Where-Object { $_.Name -match "WINCTRL|WinWing" }
+        $allUsbDevices = Get-WmiObject Win32_PnPEntity | Where-Object { $_.PNPDeviceID -like "USB*" }
         
-        foreach ($device in $usbDevices) {
-            if ($device.PNPDeviceID -match '\\(.+?)$') {
-                $deviceID = $matches[1]
-                $devices += @{
-                    Name = $device.Name
-                    ID = $deviceID
+        foreach ($device in $allUsbDevices) {
+            # Check if it matches WinWing patterns by name
+            if ($device.Name -match "WINCTRL|WinWing") {
+                if ($device.PNPDeviceID -match '\\(.+?)$') {
+                    $deviceID = $matches[1]
+                    $devices += @{
+                        Name = $device.Name
+                        ID = $deviceID
+                    }
+                    Write-Info "Found by name: $($device.Name) (Serial: $deviceID)"
                 }
-                Write-Info "Found: $($device.Name) (ID: $deviceID)"
+            }
+            # Also check by known VID/PIDs and extract serial from PNPDeviceID
+            elseif ($device.PNPDeviceID -match "VID_($($winwingVIDs -join '|'))") {
+                if ($device.PNPDeviceID -match '\\([^\\]+)$') {
+                    $serial = $matches[1]
+                    # Only add if it looks like a valid serial (not all 0s or F5)
+                    if ($serial -match '^[0-9A-F]{10,}$' -or $serial -match "^JS-") {
+                        $devices += @{
+                            Name = if ($device.Name) { $device.Name } else { "USB Device" }
+                            ID = $serial
+                        }
+                        Write-Info "Found by VID: $($device.Name) (Serial: $serial)"
+                    }
+                }
             }
         }
     } catch {
@@ -116,7 +147,7 @@ function Find-WinWingDevices {
 
 # Prompt user to select from available devices
 function Select-WinWingDevice {
-    param([array]$Devices)
+    param([array]$Devices, [bool]$DryRun = $false)
     
     if ($Devices.Count -eq 0) {
         Write-Error-Custom "No WinWing devices found"
@@ -134,6 +165,28 @@ function Select-WinWingDevice {
         Write-Host "  $($i + 1). $($Devices[$i].Name) - $($Devices[$i].ID)"
     }
     
+    # In dry-run mode, use a device automatically (prefer real-looking serials)
+    if ($DryRun) {
+        # Filter out obvious placeholder serials (all same digit, too short, too many zeros)
+        $validDevices = $Devices | Where-Object { 
+            -not ($_.ID -match '^0+$') -and  # Not all zeros
+            -not ($_.ID -match '^F+$') -and  # Not all Fs
+            -not ($_.ID -match '^[0-9A-F]*0*1+$') -and  # Not mostly zeros with ones at end
+            ($_.ID.Length -ge 10 -or $_.ID -match "^JS-")  # Valid length or JS- format
+        }
+        
+        if ($validDevices.Count -gt 0) {
+            $selectedDevice = $validDevices | Select-Object -First 1
+        } else {
+            # Fallback: use device with longest/most complex serial
+            $selectedDevice = $Devices | Sort-Object { $_.ID.Length } | Select-Object -Last 1
+        }
+        
+        Write-Info "[DRY RUN] Would select: $($selectedDevice.Name) ($($selectedDevice.ID))"
+        Write-Host "  (Use device selection in actual run to choose differently)"
+        return $selectedDevice.ID
+    }
+    
     $selection = Read-Host "Select device (1-$($Devices.Count))"
     $index = $selection - 1
     
@@ -149,6 +202,12 @@ function Select-WinWingDevice {
 Write-Info "ASOBO 737 MAX 8 Profile Setup"
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
+if ($Dry) {
+    Write-Host "[DRY RUN MODE]" -ForegroundColor Yellow
+    Write-Info "No files will be modified. This is a preview only."
+    Write-Host ""
+}
+
 try {
     # Handle serial number - auto-detect if not provided
     if ([string]::IsNullOrWhiteSpace($SerialNumber)) {
@@ -158,7 +217,7 @@ try {
         $devices = Find-WinWingDevices
         Write-Host ""
         
-        $SerialNumber = Select-WinWingDevice -Devices $devices
+        $SerialNumber = Select-WinWingDevice -Devices $devices -DryRun $Dry
         
         if ([string]::IsNullOrWhiteSpace($SerialNumber)) {
             throw "Could not determine serial number. Please run with -SerialNumber parameter."
@@ -188,26 +247,37 @@ try {
     Write-Success "Source profile files found"
     
     # Create output directory
-    if (Test-Path $OutputDir) {
-        Write-Info "Output directory already exists: $OutputDir"
+    if ($Dry) {
+        Write-Info "[DRY RUN] Would create output directory: $OutputDir"
     } else {
-        New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
-        Write-Success "Created output directory: $OutputDir"
+        if (Test-Path $OutputDir) {
+            Write-Info "Output directory already exists: $OutputDir"
+        } else {
+            New-Item -ItemType Directory -Path $OutputDir -Force | Out-Null
+            Write-Success "Created output directory: $OutputDir"
+        }
     }
     
     # Copy files to output directory
     $outMfprojFile = Join-Path $OutputDir "ASOBO_737MAX8_PFP7_CDU_Captain.mfproj"
     $outMccFile = Join-Path $OutputDir "ASOBO_737MAX8_PFP7_CDU_Captain.mcc"
     
-    Copy-Item -Path $mfprojFile -Destination $outMfprojFile -Force
-    Write-Success "Copied profile file to $outMfprojFile"
-    
-    Copy-Item -Path $mccFile -Destination $outMccFile -Force
-    Write-Success "Copied config file to $outMccFile"
+    if ($Dry) {
+        Write-Info "[DRY RUN] Would copy $mfprojFile"
+        Write-Info "[DRY RUN]   -> $outMfprojFile"
+        Write-Info "[DRY RUN] Would copy $mccFile"
+        Write-Info "[DRY RUN]   -> $outMccFile"
+    } else {
+        Copy-Item -Path $mfprojFile -Destination $outMfprojFile -Force
+        Write-Success "Copied profile file to $outMfprojFile"
+        
+        Copy-Item -Path $mccFile -Destination $outMccFile -Force
+        Write-Success "Copied config file to $outMccFile"
+    }
     
     # Read and update the .mfproj file
-    Write-Info "Updating serial number in configuration..."
-    $mfprojContent = Get-Content -Raw $outMfprojFile
+    Write-Info "Analyzing configuration..."
+    $mfprojContent = Get-Content -Raw $mfprojFile
     
     # Count occurrences before replacement
     $placeholderCount = ([regex]::Matches($mfprojContent, 'YOUR-HARDWARE-SERIAL-HERE')).Count
@@ -224,42 +294,70 @@ try {
         # Replace placeholder with actual serial number
         $updatedContent = $mfprojContent -replace 'YOUR-HARDWARE-SERIAL-HERE', $SerialNumber
         
-        # Write updated content back
-        Set-Content -Path $outMfprojFile -Value $updatedContent -NoNewline
-        Write-Success "Updated $placeholderCount serial number(s) in profile file"
+        if ($Dry) {
+            Write-Info "[DRY RUN] Would replace $placeholderCount placeholder(s) with: $SerialNumber"
+            Write-Info "[DRY RUN] in file: ASOBO_737MAX8_PFP7_CDU_Captain.mfproj"
+        } else {
+            # Write updated content back
+            Set-Content -Path $outMfprojFile -Value $updatedContent -NoNewline
+            Write-Success "Updated $placeholderCount serial number(s) in profile file"
+        }
     }
     
     # Verify the update
-    $verifyContent = Get-Content -Raw $outMfprojFile
-    $serialVerifyCount = ([regex]::Matches($verifyContent, [regex]::Escape($SerialNumber))).Count
+    if (-not $Dry) {
+        $verifyContent = Get-Content -Raw $outMfprojFile
+        $serialVerifyCount = ([regex]::Matches($verifyContent, [regex]::Escape($SerialNumber))).Count
+    } else {
+        $serialVerifyCount = $placeholderCount
+    }
     
     # Also update the .mcc file with serial number
-    Write-Info "Updating config file..."
-    $mccContent = Get-Content -Raw $outMccFile
+    Write-Info "Analyzing config file..."
+    $mccContent = Get-Content -Raw $mccFile
     $mccPlaceholderCount = ([regex]::Matches($mccContent, 'YOUR-HARDWARE-SERIAL-HERE')).Count
     
     if ($mccPlaceholderCount -gt 0) {
-        $updatedMccContent = $mccContent -replace 'YOUR-HARDWARE-SERIAL-HERE', $SerialNumber
-        Set-Content -Path $outMccFile -Value $updatedMccContent -NoNewline
-        Write-Success "Updated $mccPlaceholderCount serial number(s) in config file"
+        if ($Dry) {
+            Write-Info "[DRY RUN] Would replace $mccPlaceholderCount placeholder(s) with: $SerialNumber"
+            Write-Info "[DRY RUN] in file: ASOBO_737MAX8_PFP7_CDU_Captain.mcc"
+        } else {
+            $updatedMccContent = $mccContent -replace 'YOUR-HARDWARE-SERIAL-HERE', $SerialNumber
+            Set-Content -Path $outMccFile -Value $updatedMccContent -NoNewline
+            Write-Success "Updated $mccPlaceholderCount serial number(s) in config file"
+        }
     }
     
     Write-Host ""
     Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-    Write-Success "Profile setup completed successfully!"
+    
+    if ($Dry) {
+        Write-Host "✓ Dry-Run Preview Completed" -ForegroundColor Yellow
+    } else {
+        Write-Success "Profile setup completed successfully!"
+    }
     Write-Host ""
     Write-Info "Summary:"
-    Write-Host "  • Output Directory: $(Resolve-Path $OutputDir)"
+    
+    $resolvedOutput = if (Test-Path $OutputDir) { (Resolve-Path $OutputDir).Path } else { $OutputDir }
+    Write-Host "  • Output Directory: $resolvedOutput"
     Write-Host "  • Profile File: $outMfprojFile"
     Write-Host "  • Config File: $outMccFile"
-    Write-Host "  • Serial Number Updated: $serialVerifyCount locations"
-    Write-Host ""
-    Write-Info "Next Steps:"
-    Write-Host "  1. Open MobiFlight"
-    Write-Host "  2. Click File > Open"
-    Write-Host "  3. Select: $outMfprojFile"
-    Write-Host "  4. Confirm your WinWing hardware is detected"
-    Write-Host "  5. Test your buttons and lights!"
+    Write-Host "  • Serial Number Updates: $serialVerifyCount locations"
+    
+    if ($Dry) {
+        Write-Host ""
+        Write-Host "To apply these changes, run without the -Dry parameter:" -ForegroundColor Cyan
+        Write-Host "  .\setup-profile.ps1 -SerialNumber ""$SerialNumber"" -OutputDir ""$OutputDir"""
+    } else {
+        Write-Host ""
+        Write-Info "Next Steps:"
+        Write-Host "  1. Open MobiFlight"
+        Write-Host "  2. Click File > Open"
+        Write-Host "  3. Select: $outMfprojFile"
+        Write-Host "  4. Confirm your WinWing hardware is detected"
+        Write-Host "  5. Test your buttons and lights!"
+    }
     Write-Host ""
     
 } catch {
