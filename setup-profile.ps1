@@ -4,17 +4,29 @@
     Configures the ASOBO 737 MAX 8 MobiFlight profile with your hardware serial number.
 
 .DESCRIPTION
-    This script takes your WinWing hardware serial number, copies the profile files to an output
-    directory, and updates all the necessary configuration with your serial number.
+    This script takes your WinWing hardware serial number (or auto-detects it), copies the profile files
+    to an output directory, and updates all the necessary configuration with your serial number.
+    
+    If no serial number is provided, the script will attempt to auto-detect WinWing devices from:
+    - Windows Device Manager
+    - MobiFlight configuration files
 
 .PARAMETER SerialNumber
     Your WinWing hardware serial number (e.g., 5E5604127D0606532A610123).
-    This is required and will be validated.
+    If omitted, the script will attempt to auto-detect. Optional.
 
 .PARAMETER OutputDir
     Optional. The output directory where configured files will be saved.
     Default: ./profiles_configured
 
+.PARAMETER AutoDetect
+    Optional. Force auto-detection even if serial number is provided.
+    Default: $false
+
+.EXAMPLE
+    .\setup-profile.ps1
+    # Auto-detects your device and prompts for selection
+    
 .EXAMPLE
     .\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
     
@@ -23,12 +35,15 @@
 #>
 
 param(
-    [Parameter(Mandatory=$true, HelpMessage="Your WinWing hardware serial number")]
-    [ValidateLength(1, 100)]
-    [string]$SerialNumber,
+    [Parameter(Mandatory=$false, HelpMessage="Your WinWing hardware serial number")]
+    [ValidateLength(0, 100)]
+    [string]$SerialNumber = "",
     
     [Parameter(Mandatory=$false)]
-    [string]$OutputDir = "./profiles_configured"
+    [string]$OutputDir = "./output",
+    
+    [Parameter(Mandatory=$false)]
+    [switch]$AutoDetect = $false
 )
 
 # Color output helper
@@ -47,17 +62,115 @@ function Write-Info {
     Write-Host "ℹ $Message" -ForegroundColor Cyan
 }
 
+# Auto-detect WinWing devices
+function Find-WinWingDevices {
+    Write-Info "Searching for WinWing devices..."
+    $devices = @()
+    
+    # Search in Device Manager via WMI
+    try {
+        $usbDevices = Get-WmiObject Win32_PnPEntity | Where-Object { $_.Name -match "WINCTRL|WinWing" }
+        
+        foreach ($device in $usbDevices) {
+            if ($device.PNPDeviceID -match '\\(.+?)$') {
+                $deviceID = $matches[1]
+                $devices += @{
+                    Name = $device.Name
+                    ID = $deviceID
+                }
+                Write-Info "Found: $($device.Name) (ID: $deviceID)"
+            }
+        }
+    } catch {
+        Write-Info "Could not query Device Manager via WMI"
+    }
+    
+    # Search in MobiFlight config files
+    try {
+        $mobiFlight = Join-Path $env:APPDATA "MobiFlight"
+        if (Test-Path $mobiFlight) {
+            $configFiles = Get-ChildItem -Path $mobiFlight -Filter "*.json" -Recurse -ErrorAction SilentlyContinue
+            
+            foreach ($configFile in $configFiles) {
+                $content = Get-Content -Raw $configFile -ErrorAction SilentlyContinue
+                if ($content -match '"Serial"\s*:\s*"([^"]+)"') {
+                    $serial = $matches[1]
+                    if ($serial -match "^[0-9A-F]{20,}$" -or $serial -match "^JS-") {
+                        if ($devices.ID -notcontains $serial) {
+                            $devices += @{
+                                Name = "MobiFlight Config: $($configFile.Name)"
+                                ID = $serial
+                            }
+                            Write-Info "Found in MobiFlight config: $serial"
+                        }
+                    }
+                }
+            }
+        }
+    } catch {
+        Write-Info "Could not search MobiFlight config"
+    }
+    
+    return $devices
+}
+
+# Prompt user to select from available devices
+function Select-WinWingDevice {
+    param([array]$Devices)
+    
+    if ($Devices.Count -eq 0) {
+        Write-Error-Custom "No WinWing devices found"
+        return $null
+    }
+    
+    if ($Devices.Count -eq 1) {
+        Write-Success "Found 1 device: $($Devices[0].Name)"
+        return $Devices[0].ID
+    }
+    
+    Write-Host ""
+    Write-Host "Found $($Devices.Count) device(s):" -ForegroundColor Yellow
+    for ($i = 0; $i -lt $Devices.Count; $i++) {
+        Write-Host "  $($i + 1). $($Devices[$i].Name) - $($Devices[$i].ID)"
+    }
+    
+    $selection = Read-Host "Select device (1-$($Devices.Count))"
+    $index = $selection - 1
+    
+    if ($index -ge 0 -and $index -lt $Devices.Count) {
+        return $Devices[$index].ID
+    }
+    
+    Write-Error-Custom "Invalid selection"
+    return $null
+}
+
 # Main script
 Write-Info "ASOBO 737 MAX 8 Profile Setup"
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 try {
+    # Handle serial number - auto-detect if not provided
+    if ([string]::IsNullOrWhiteSpace($SerialNumber)) {
+        Write-Info "No serial number provided, attempting auto-detection..."
+        Write-Host ""
+        
+        $devices = Find-WinWingDevices
+        Write-Host ""
+        
+        $SerialNumber = Select-WinWingDevice -Devices $devices
+        
+        if ([string]::IsNullOrWhiteSpace($SerialNumber)) {
+            throw "Could not determine serial number. Please run with -SerialNumber parameter."
+        }
+    }
+    
     # Validate serial number format
     if ($SerialNumber -match '^\s*$') {
         throw "Serial number cannot be empty"
     }
     
-    Write-Info "Serial Number: $SerialNumber"
+    Write-Success "Using Serial Number: $SerialNumber"
     
     # Check if source profile files exist
     $sourceDir = Join-Path $PSScriptRoot "profiles"
@@ -119,6 +232,17 @@ try {
     # Verify the update
     $verifyContent = Get-Content -Raw $outMfprojFile
     $serialVerifyCount = ([regex]::Matches($verifyContent, [regex]::Escape($SerialNumber))).Count
+    
+    # Also update the .mcc file with serial number
+    Write-Info "Updating config file..."
+    $mccContent = Get-Content -Raw $outMccFile
+    $mccPlaceholderCount = ([regex]::Matches($mccContent, 'YOUR-HARDWARE-SERIAL-HERE')).Count
+    
+    if ($mccPlaceholderCount -gt 0) {
+        $updatedMccContent = $mccContent -replace 'YOUR-HARDWARE-SERIAL-HERE', $SerialNumber
+        Set-Content -Path $outMccFile -Value $updatedMccContent -NoNewline
+        Write-Success "Updated $mccPlaceholderCount serial number(s) in config file"
+    }
     
     Write-Host ""
     Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

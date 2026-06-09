@@ -37,9 +37,7 @@
           "Controller": {
             "Name": "WINCTRL 7 PFP CAPTAIN",
             "Serial": "YOUR-HARDWARE-SERIAL-HERE"
-          },
-          "RawValue": "0",
-          "Value": "0"
+          }
         },
         {
           "Source": {
@@ -71,9 +69,7 @@
           "Controller": {
             "Name": "WINCTRL 7 PFP CAPTAIN",
             "Serial": "YOUR-HARDWARE-SERIAL-HERE"
-          },
-          "RawValue": "0",
-          "Value": "0"
+          }
         },
         {
           "Source": {
@@ -105,9 +101,7 @@
           "Controller": {
             "Name": "WINCTRL 7 PFP CAPTAIN",
             "Serial": "YOUR-HARDWARE-SERIAL-HERE"
-          },
-          "RawValue": "0",
-          "Value": "0"
+          }
         },
         {
           "Source": {
@@ -139,9 +133,7 @@
           "Controller": {
             "Name": "WINCTRL 7 PFP CAPTAIN",
             "Serial": "YOUR-HARDWARE-SERIAL-HERE"
-          },
-          "RawValue": "0",
-          "Value": "0"
+          }
         },
         {
           "Source": {
@@ -173,9 +165,7 @@
           "Controller": {
             "Name": "WINCTRL 7 PFP CAPTAIN",
             "Serial": "YOUR-HARDWARE-SERIAL-HERE"
-          },
-          "RawValue": "0",
-          "Value": "0"
+          }
         },
         {
           "button": {
@@ -2247,3 +2237,5 @@
   },
   "_version": "0.9"
 }
+
+

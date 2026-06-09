@@ -39,10 +39,26 @@ Your WinWing hardware serial number can be found:
 
 ## Usage
 
-### Basic Usage
+### Auto-Detect Mode (Recommended)
+
+The script can automatically find your WinWing devices:
 
 ```powershell
 cd 'C:\path\to\project'
+.\setup-profile.ps1
+```
+
+The script will:
+1. Search for WinWing devices in Windows Device Manager
+2. Check MobiFlight configuration files for existing serials
+3. Display found devices and ask you to select one
+4. Configure the profile with your selected device
+
+### Specify Serial Manually
+
+If auto-detection doesn't find your device, provide the serial directly:
+
+```powershell
 .\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
 ```
 
@@ -51,6 +67,11 @@ cd 'C:\path\to\project'
 **Specify custom output directory:**
 ```powershell
 .\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123" -OutputDir "C:\MyMobiFlight"
+```
+
+**Auto-detect with custom output:**
+```powershell
+.\setup-profile.ps1 -OutputDir "C:\MyProfiles"
 ```
 
 **View help:**
@@ -118,6 +139,21 @@ The script validates:
 
 ## Troubleshooting
 
+### Auto-Detection Not Finding Device
+
+If the script can't auto-detect your device:
+
+1. Ensure your WinWing hardware is connected and powered on
+2. Check Device Manager to verify the device is recognized
+3. Manually provide the serial: `.\setup-profile.ps1 -SerialNumber "YOUR-SERIAL"`
+
+### "No WinWing devices found"
+
+- Verify WinWing hardware is connected via USB
+- Check Device Manager for the device
+- Ensure MobiFlight has been configured at least once (creates config files)
+- Manually specify serial number as fallback
+
 ### "Profile file not found"
 - Ensure you're running the script from the project root directory
 - Check that the `profiles/` folder exists with the `.mfproj` file
@@ -139,7 +175,7 @@ Then run the script again.
 ### Script Won't Run
 Ensure you're using the correct command. On Windows, use:
 ```powershell
-.\setup-profile.ps1 -SerialNumber "YOUR-SERIAL"
+.\setup-profile.ps1
 ```
 
 Not: `./setup-profile.ps1` (Unix-style)

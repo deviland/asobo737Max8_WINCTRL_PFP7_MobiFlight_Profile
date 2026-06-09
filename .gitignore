@@ -18,6 +18,8 @@ Thumbs.db
 __pycache__/
 *.pyc
 *.pyo
+output/
+
 
 # MobiFlight specific
 *.log
