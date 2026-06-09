@@ -81,39 +81,32 @@ function Find-WinWingDevices {
     # Known WinWing VID/PIDs
     $winwingVIDs = @("26CE", "10F5", "0FD9")  # Common WinWing vendor IDs
     
-    # Search in Device Manager via WMI
+    # First, search in SimAppPro config files (most reliable hardware serial)
     try {
-        $allUsbDevices = Get-WmiObject Win32_PnPEntity | Where-Object { $_.PNPDeviceID -like "USB*" }
-        
-        foreach ($device in $allUsbDevices) {
-            # Check if it matches WinWing patterns by name
-            if ($device.Name -match "WINCTRL|WinWing") {
-                if ($device.PNPDeviceID -match '\\(.+?)$') {
-                    $deviceID = $matches[1]
-                    $devices += @{
-                        Name = $device.Name
-                        ID = $deviceID
-                    }
-                    Write-Info "Found by name: $($device.Name) (Serial: $deviceID)"
-                }
-            }
-            # Also check by known VID/PIDs and extract serial from PNPDeviceID
-            elseif ($device.PNPDeviceID -match "VID_($($winwingVIDs -join '|'))") {
-                if ($device.PNPDeviceID -match '\\([^\\]+)$') {
-                    $serial = $matches[1]
-                    # Only add if it looks like a valid serial (not all 0s or F5)
-                    if ($serial -match '^[0-9A-F]{10,}$' -or $serial -match "^JS-") {
+        $simAppProPath = Join-Path $env:APPDATA "SimAppPro"
+        if (Test-Path $simAppProPath) {
+            $configFile = Join-Path $simAppProPath "config.json"
+            if (Test-Path $configFile) {
+                $content = Get-Content -Raw $configFile -ErrorAction SilentlyContinue
+                # Look for hardware serial as JSON keys (24+ hex chars)
+                # Pattern: "5E5604127D0606532A610032": {
+                $matches_obj = [regex]::Matches($content, '"([0-9A-F]{20,})":\s*{')
+                foreach ($match in $matches_obj) {
+                    $serial = $match.Groups[1].Value
+                    if ($serial -notmatch '^0+$' -and $serial -notmatch '^F+$') {
                         $devices += @{
-                            Name = if ($device.Name) { $device.Name } else { "USB Device" }
+                            Name = "SimAppPro Hardware Serial"
                             ID = $serial
+                            Source = "SimAppPro"
                         }
-                        Write-Info "Found by VID: $($device.Name) (Serial: $serial)"
+                        Write-Info "Found SimAppPro serial: $serial"
+                        break  # Only take the first valid serial found
                     }
                 }
             }
         }
     } catch {
-        Write-Info "Could not query Device Manager via WMI"
+        Write-Info "Could not read SimAppPro config"
     }
     
     # Search in MobiFlight config files
@@ -124,22 +117,63 @@ function Find-WinWingDevices {
             
             foreach ($configFile in $configFiles) {
                 $content = Get-Content -Raw $configFile -ErrorAction SilentlyContinue
-                if ($content -match '"Serial"\s*:\s*"([^"]+)"') {
+                # Prefer longer serials (24 chars) which are hardware serials
+                if ($content -match '"Serial"\s*:\s*"([0-9A-F]{20,}|JS-[0-9A-F\-]+)"') {
                     $serial = $matches[1]
-                    if ($serial -match "^[0-9A-F]{20,}$" -or $serial -match "^JS-") {
-                        if ($devices.ID -notcontains $serial) {
-                            $devices += @{
-                                Name = "MobiFlight Config: $($configFile.Name)"
-                                ID = $serial
-                            }
-                            Write-Info "Found in MobiFlight config: $serial"
+                    if ($devices.ID -notcontains $serial) {
+                        $devices += @{
+                            Name = "MobiFlight Config: $($configFile.Name)"
+                            ID = $serial
+                            Source = "Config"
                         }
+                        Write-Info "Found in MobiFlight config: $serial"
                     }
                 }
             }
         }
     } catch {
         Write-Info "Could not search MobiFlight config"
+    }
+    
+    # Search in Device Manager via WMI (fallback, lower priority)
+    try {
+        $allUsbDevices = Get-WmiObject Win32_PnPEntity | Where-Object { $_.PNPDeviceID -like "USB*" }
+        
+        foreach ($device in $allUsbDevices) {
+            # Check if it matches WinWing patterns by name
+            if ($device.Name -match "WINCTRL|WinWing") {
+                if ($device.PNPDeviceID -match '\\(.+?)$') {
+                    $deviceID = $matches[1]
+                    if ($devices.ID -notcontains $deviceID) {
+                        $devices += @{
+                            Name = $device.Name
+                            ID = $deviceID
+                            Source = "DeviceManager"
+                        }
+                        Write-Info "Found by name: $($device.Name) (ID: $deviceID)"
+                    }
+                }
+            }
+            # Also check by known VID/PIDs
+            elseif ($device.PNPDeviceID -match "VID_($($winwingVIDs -join '|'))") {
+                if ($device.PNPDeviceID -match '\\([^\\]+)$') {
+                    $serial = $matches[1]
+                    # Only add USB IDs if no config serial was found
+                    if ($serial -match '^[0-9A-F]{10,}$' -and $devices.Count -eq 0) {
+                        if ($devices.ID -notcontains $serial) {
+                            $devices += @{
+                                Name = if ($device.Name) { $device.Name } else { "USB Device" }
+                                ID = $serial
+                                Source = "USB"
+                            }
+                            Write-Info "Found by VID: $($device.Name) (ID: $serial)"
+                        }
+                    }
+                }
+            }
+        }
+    } catch {
+        Write-Info "Could not query Device Manager via WMI"
     }
     
     return $devices
@@ -167,19 +201,33 @@ function Select-WinWingDevice {
     
     # In dry-run mode, use a device automatically (prefer real-looking serials)
     if ($DryRun) {
-        # Filter out obvious placeholder serials (all same digit, too short, too many zeros)
-        $validDevices = $Devices | Where-Object { 
-            -not ($_.ID -match '^0+$') -and  # Not all zeros
-            -not ($_.ID -match '^F+$') -and  # Not all Fs
-            -not ($_.ID -match '^[0-9A-F]*0*1+$') -and  # Not mostly zeros with ones at end
-            ($_.ID.Length -ge 10 -or $_.ID -match "^JS-")  # Valid length or JS- format
-        }
+        # Prioritize by source: SimAppPro > Config > Device Manager > USB
+        $simappproDevices = $Devices | Where-Object { $_.Source -eq "SimAppPro" }
+        $configDevices = $Devices | Where-Object { $_.Source -eq "Config" }
+        $otherDevices = $Devices | Where-Object { $_.Source -notin @("SimAppPro", "Config") }
         
-        if ($validDevices.Count -gt 0) {
-            $selectedDevice = $validDevices | Select-Object -First 1
+        if ($simappproDevices.Count -gt 0) {
+            $selectedDevice = $simappproDevices | Select-Object -First 1
+        } elseif ($configDevices.Count -gt 0) {
+            $selectedDevice = $configDevices | Where-Object { 
+                -not ($_.ID -match '^0+$') -and  # Not all zeros
+                -not ($_.ID -match '^F+$')       # Not all Fs
+            } | Select-Object -First 1
+            
+            if (-not $selectedDevice) {
+                $selectedDevice = $configDevices | Select-Object -First 1
+            }
         } else {
-            # Fallback: use device with longest/most complex serial
-            $selectedDevice = $Devices | Sort-Object { $_.ID.Length } | Select-Object -Last 1
+            # Fallback to other sources, prefer longer serials
+            $selectedDevice = $otherDevices | Where-Object { 
+                -not ($_.ID -match '^0+$') -and
+                -not ($_.ID -match '^F+$') -and
+                ($_.ID.Length -ge 10)
+            } | Sort-Object { $_.ID.Length } | Select-Object -Last 1
+            
+            if (-not $selectedDevice) {
+                $selectedDevice = $otherDevices | Select-Object -First 1
+            }
         }
         
         Write-Info "[DRY RUN] Would select: $($selectedDevice.Name) ($($selectedDevice.ID))"
