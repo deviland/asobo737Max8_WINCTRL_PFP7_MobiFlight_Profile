@@ -177,6 +177,27 @@ To apply these changes, run without the -Dry parameter:
 
 ## How It Works
 
+### Auto-Detection Priority
+
+When no serial number is provided, the script searches for your hardware in this order (highest to lowest priority):
+
+1. **SimAppPro Config** (Most Reliable)
+   - Reads: `%APPDATA%\SimAppPro\config.json`
+   - Extracts: 24-character hardware serial (e.g., `5E5604127D0606532A610032`)
+   - This is the preferred source as it contains the actual device serial
+
+2. **MobiFlight Config** (Fallback)
+   - Reads: `%APPDATA%\MobiFlight\*.json`
+   - Looks for configured device serials
+   - Useful if MobiFlight has already configured your device
+
+3. **Windows Device Manager** (Last Resort)
+   - Uses WMI to query `Win32_PnPEntity`
+   - Searches for WinWing by name or VID/PID
+   - Less reliable as USB IDs may not match hardware serial
+
+**If no devices are found in any source**, the script exits with a helpful error message and instructions on how to proceed.
+
 ### File Processing
 
 The script uses PowerShell's built-in `Get-Content` and `Set-Content` cmdlets to:
@@ -198,18 +219,43 @@ The script validates:
 
 ### Auto-Detection Not Finding Device
 
-If the script can't auto-detect your device:
+If the script can't auto-detect your device, you'll see:
 
-1. Ensure your WinWing hardware is connected and powered on
-2. Check Device Manager to verify the device is recognized
-3. Manually provide the serial: `.\setup-profile.ps1 -SerialNumber "YOUR-SERIAL"`
+```
+✗ No WinWing devices found
 
-### "No WinWing devices found"
+⚠️  Auto-detection failed. Possible reasons:
+  1. SimAppPro is not installed or not configured
+  2. MobiFlight configuration files were not found
+  3. No WinWing hardware is connected to USB
 
-- Verify WinWing hardware is connected via USB
-- Check Device Manager for the device
-- Ensure MobiFlight has been configured at least once (creates config files)
-- Manually specify serial number as fallback
+To resolve:
+  • Make sure SimAppPro is installed: https://www.simappstore.com/
+  • OR provide your hardware serial directly:
+    .\setup-profile.ps1 -SerialNumber "YOUR-SERIAL-HERE"
+```
+
+**Solutions:**
+
+1. **Install/Configure SimAppPro** (recommended):
+   - Download SimAppPro from https://www.simappstore.com/
+   - Launch it at least once to initialize your hardware serial in the config
+   - This is the most reliable source for hardware detection
+
+2. **Find your serial manually**:
+   - Open SimAppPro and look for your device serial in the UI
+   - Check your WinWing hardware documentation
+   - Look in Device Manager (Windows Key + X → Device Manager → expand Ports)
+
+3. **Provide serial directly**:
+   ```powershell
+   .\setup-profile.ps1 -SerialNumber "5E5604127D0606532A610123"
+   ```
+
+4. **Verify hardware connection**:
+   - Ensure WinWing hardware is connected via USB
+   - Check Windows Device Manager to confirm it's recognized
+   - Try running MobiFlight to see if it detects the device
 
 ### "Profile file not found"
 - Ensure you're running the script from the project root directory
