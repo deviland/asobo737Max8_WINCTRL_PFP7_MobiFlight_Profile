@@ -129,6 +129,95 @@ try {
                     Write-Success "  No unresolved placeholders found"
                 }
                 
+                # Validate ConfigItem structure and serial consistency
+                Write-Info "  Validating ConfigItem structure..."
+                
+                # Get all serials from output
+                $outputSerials = @()
+                $backupSerials = @()
+                
+                foreach ($item in $outputJson.ConfigFiles[0].ConfigItems) {
+                    if ($item.Controller -and $item.Controller.Serial) {
+                        $outputSerials += $item.Controller.Serial
+                    }
+                }
+                
+                foreach ($item in $backupJson.ConfigFiles[0].ConfigItems) {
+                    if ($item.Controller -and $item.Controller.Serial) {
+                        $backupSerials += $item.Controller.Serial
+                    }
+                }
+                
+                # Check that all output ConfigItems have the same serial
+                $uniqueOutputSerials = @($outputSerials | Sort-Object | Get-Unique)
+                if ($uniqueOutputSerials.Count -eq 1) {
+                    $outputSerial = $uniqueOutputSerials[0]
+                    Write-Success "    All ConfigItems use consistent serial: $outputSerial"
+                    
+                    # Check that output serial is different from backup placeholder serial
+                    if ($outputSerial -ne $backupSerials[0]) {
+                        Write-Success "    Serial properly updated from placeholder"
+                    } else {
+                        Write-Error-Custom "    Serial was not updated from backup template"
+                        $hasDeviations = $true
+                        $totalDeviations++
+                    }
+                } else {
+                    Write-Error-Custom "    Found $($uniqueOutputSerials.Count) different serials in ConfigItems (should be 1)"
+                    Write-Host "      Serials found:" -ForegroundColor Red
+                    $uniqueOutputSerials | ForEach-Object { Write-Host "        - $_" -ForegroundColor Red }
+                    $hasDeviations = $true
+                    $totalDeviations++
+                }
+                
+                # Validate each ConfigItem matches the backup template
+                $structureDeviations = 0
+                for ($i = 0; $i -lt [Math]::Min($backupItemCount, $outputItemCount); $i++) {
+                    $backupItem = $backupJson.ConfigFiles[0].ConfigItems[$i]
+                    $outputItem = $outputJson.ConfigFiles[0].ConfigItems[$i]
+                    
+                    # Check critical properties
+                    if ($backupItem.Name -ne $outputItem.Name) {
+                        if ($structureDeviations -eq 0) {
+                            Write-Host "    ConfigItem structure mismatches:" -ForegroundColor Red
+                        }
+                        Write-Host "      Item ${i}: Name mismatch (backup='$($backupItem.Name)', output='$($outputItem.Name)')" -ForegroundColor Red
+                        $structureDeviations++
+                    }
+                    
+                    if ($backupItem.Type -ne $outputItem.Type) {
+                        if ($structureDeviations -eq 0) {
+                            Write-Host "    ConfigItem structure mismatches:" -ForegroundColor Red
+                        }
+                        Write-Host "      Item ${i}: Type mismatch (backup='$($backupItem.Type)', output='$($outputItem.Type)')" -ForegroundColor Red
+                        $structureDeviations++
+                    }
+                    
+                    if ($backupItem.Active -ne $outputItem.Active) {
+                        if ($structureDeviations -eq 0) {
+                            Write-Host "    ConfigItem structure mismatches:" -ForegroundColor Red
+                        }
+                        Write-Host "      Item ${i}: Active status mismatch (backup=$($backupItem.Active), output=$($outputItem.Active))" -ForegroundColor Red
+                        $structureDeviations++
+                    }
+                    
+                    if ($backupItem.DeviceType -ne $outputItem.DeviceType) {
+                        if ($structureDeviations -eq 0) {
+                            Write-Host "    ConfigItem structure mismatches:" -ForegroundColor Red
+                        }
+                        Write-Host "      Item ${i}: DeviceType mismatch (backup='$($backupItem.DeviceType)', output='$($outputItem.DeviceType)')" -ForegroundColor Red
+                        $structureDeviations++
+                    }
+                }
+                
+                if ($structureDeviations -eq 0) {
+                    Write-Success "    All ConfigItem structures valid ($outputItemCount items checked)"
+                } else {
+                    Write-Error-Custom "    Found $structureDeviations structure deviation(s)"
+                    $hasDeviations = $true
+                    $totalDeviations += $structureDeviations
+                }
+                
             } catch {
                 Write-Error-Custom "  Failed to parse JSON: $_"
                 $hasDeviations = $true
