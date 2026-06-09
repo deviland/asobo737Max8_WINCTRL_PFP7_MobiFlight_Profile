@@ -185,6 +185,18 @@ function Select-WinWingDevice {
     
     if ($Devices.Count -eq 0) {
         Write-Error-Custom "No WinWing devices found"
+        Write-Host ""
+        Write-Host "⚠️  Auto-detection failed. Possible reasons:" -ForegroundColor Yellow
+        Write-Host "  1. SimAppPro is not installed or not configured"
+        Write-Host "  2. MobiFlight configuration files were not found"
+        Write-Host "  3. No WinWing hardware is connected to USB"
+        Write-Host ""
+        Write-Host "To resolve:" -ForegroundColor Yellow
+        Write-Host "  • Make sure SimAppPro is installed: https://www.simappstore.com/"
+        Write-Host "  • OR provide your hardware serial directly:"
+        Write-Host ""
+        Write-Host "    .\setup-profile.ps1 -SerialNumber ""YOUR-SERIAL-HERE"""
+        Write-Host ""
         return $null
     }
     
@@ -268,7 +280,7 @@ try {
         $SerialNumber = Select-WinWingDevice -Devices $devices -DryRun $Dry
         
         if ([string]::IsNullOrWhiteSpace($SerialNumber)) {
-            throw "Could not determine serial number. Please run with -SerialNumber parameter."
+            exit 1  # Exit gracefully (error message already shown by Select-WinWingDevice)
         }
     }
     
